@@ -16,6 +16,9 @@ public class Main{
         Parrot p3 = context.getBean("anotherParrot", Parrot.class);
         System.out.println(p3.getName());
 
+        Parrot primary_parrot = context.getBean(Parrot.class);
+        System.out.println(primary_parrot.getName());
+
         String s = context.getBean("bean1",String.class);
         System.out.println(s);
 
