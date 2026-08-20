@@ -1,7 +1,6 @@
 package org.example.main;
 
-import org.example.Parrot;
-import org.example.config.ProjectConfig;
+import org.example.main.config.ProjectConfig;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 
 public class Main{
