@@ -3,13 +3,18 @@ package org.example.main;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-@Component
+//@Component
 public class Person {
-    private final Parrot parrot;
+    private String name;
 
-    @Autowired
-    public Person(Parrot parrot){
-        this.parrot = parrot;
+    private Parrot parrot;
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 
     public Parrot getParrot() {
@@ -17,4 +22,8 @@ public class Person {
     }
 
 
+//    @Autowired
+    public void setParrot(Parrot parrot){
+        this.parrot = parrot;
+    }
 }

@@ -1,17 +1,10 @@
 package org.example.main;
 
+import org.springframework.stereotype.Component;
 
-import org.springframework.beans.factory.annotation.Autowired;
-
+//@Component
 public class Parrot{
     private String name = "KoKo";
-
-    private final Person person;
-
-    @Autowired
-    public Parrot(Person person){
-        this.person = person;
-    }
 
     public String getName() {
         return name;
@@ -23,6 +16,6 @@ public class Parrot{
 
     @Override
     public String toString(){
-        return "Parrot : " + name;
+        return "Parrot: " + name;
     }
 }
