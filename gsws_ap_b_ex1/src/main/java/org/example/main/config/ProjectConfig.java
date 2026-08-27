@@ -25,12 +25,4 @@ public class ProjectConfig{
         p.setName("MiKi");
         return p;
     }
-
-    @Bean
-    public Person person(@Qualifier("parrot2") Parrot parrot){
-        Person p = new Person();
-        p.setName("Ella");
-        p.setParrot(parrot);
-        return p;
-    }
 }
