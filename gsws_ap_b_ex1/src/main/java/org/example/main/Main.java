@@ -1,16 +1,20 @@
 package org.example.main;
 
-import org.example.main.config.ProjectConfig;
-import org.springframework.context.annotation.AnnotationConfigApplicationContext;
-
-import java.util.function.Supplier;
+import org.example.main.model.Comment;
+import org.example.main.proxies.EmailCommentNotificationProxy;
+import org.example.main.repositories.DBCommentRepository;
+import org.example.main.services.CommentService;
 
 public class Main {
     public static void main(String[] args) {
-        var context = new AnnotationConfigApplicationContext(ProjectConfig.class);
+        var commentRepository = new DBCommentRepository();
+        var commentNotificationProxy = new EmailCommentNotificationProxy();
+        var commentService = new CommentService(commentRepository, commentNotificationProxy);
 
-        Person person = context.getBean(Person.class);
-        System.out.println("Person's name: " + person.getName());
-        System.out.println("Person's parrot: " + person.getParrot());
+        var comment = new Comment();
+        comment.setAuthor("Ali");
+        comment.setText("Demo comment");
+
+        commentService.publishComment(comment);
     }
 }
