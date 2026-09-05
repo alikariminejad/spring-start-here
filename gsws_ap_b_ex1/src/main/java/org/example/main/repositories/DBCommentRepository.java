@@ -1,7 +1,9 @@
 package org.example.main.repositories;
 
 import org.example.main.model.Comment;
+import org.springframework.stereotype.Component;
 
+@Component
 public class DBCommentRepository implements CommentRepository{
     @Override
     public void storeComment(Comment comment){

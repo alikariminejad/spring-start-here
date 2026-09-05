@@ -3,7 +3,9 @@ package org.example.main.services;
 import org.example.main.model.Comment;
 import org.example.main.proxies.CommentNotificationProxy;
 import org.example.main.repositories.CommentRepository;
+import org.springframework.stereotype.Component;
 
+@Component
 public class CommentService {
     private final CommentRepository commentRepository;
     private final CommentNotificationProxy commentNotificationProxy;
