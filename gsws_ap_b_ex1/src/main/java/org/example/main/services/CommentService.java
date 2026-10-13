@@ -3,6 +3,7 @@ package org.example.main.services;
 import org.example.main.model.Comment;
 import org.example.main.proxies.CommentNotificationProxy;
 import org.example.main.repositories.CommentRepository;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -11,7 +12,7 @@ public class CommentService {
     private final CommentNotificationProxy commentNotificationProxy;
 
     public CommentService(CommentRepository commentRepository,
-                          CommentNotificationProxy commentNotificationProxy){
+                          @Qualifier("PUSH") CommentNotificationProxy commentNotificationProxy){
         this.commentRepository = commentRepository;
         this.commentNotificationProxy = commentNotificationProxy;
     }
