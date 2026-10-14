@@ -4,9 +4,9 @@ import org.example.main.model.Comment;
 import org.example.main.proxies.CommentNotificationProxy;
 import org.example.main.repositories.CommentRepository;
 import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
-@Component
+@Service
 public class CommentService {
     private final CommentRepository commentRepository;
     private final CommentNotificationProxy commentNotificationProxy;
